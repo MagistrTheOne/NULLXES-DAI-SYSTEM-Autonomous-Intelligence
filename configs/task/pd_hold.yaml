@@ -1,0 +1,13 @@
+# @package _global_.task
+
+duration_s: 2.0
+
+pd_gains:
+  kp: 80.0
+  kd: 2.0
+
+initial_keyframe: home
+
+stability:
+  max_joint_deviation_rad: 0.35
+  min_base_height_m: 0.75

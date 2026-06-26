@@ -1,0 +1,4 @@
+defaults:
+  - robot: warmcore
+  - task: pd_hold
+  - _self_

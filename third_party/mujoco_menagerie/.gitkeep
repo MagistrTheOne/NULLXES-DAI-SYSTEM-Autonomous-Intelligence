@@ -1,0 +1,7 @@
+# MuJoCo Menagerie submodule placeholder.
+#
+# Initialize after clone:
+#   git submodule update --init --recursive
+#
+# Expected path for Phase 0:
+#   unitree_h1/scene.xml

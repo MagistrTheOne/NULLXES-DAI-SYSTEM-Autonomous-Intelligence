@@ -1,0 +1,118 @@
+# @package _global_.robot
+# Warmcore body — §3 hardware assumptions. MuJoCo model is a kinematic placeholder.
+
+body:
+  name: warmcore
+  height_m: 1.70
+  mass_kg_max: 65
+  form: female_android
+  locomotion: bipedal
+
+actuators:
+  type: qdd_foc
+  bus: can_fd
+  bandwidth_hz: 1000
+  encoder: dual
+
+compute:
+  onboard: jetson_thor_class
+
+integration:
+  ros2_distro: jazzy
+  transports:
+    - ros2
+    - websocket
+    - custom_sdk
+
+safety:
+  e_stop: true
+  firmware_limits_ref: src/nullxes/safety/firmware_limits.yaml
+
+sim:
+  mujoco:
+    # Kinematic placeholder until Warmcore MJCF is supplied.
+    model_path: third_party/mujoco_menagerie/unitree_h1/scene.xml
+    base_body_name: pelvis
+    placeholder_note: >-
+      Unitree H1 from MuJoCo Menagerie is a kinematic stand-in for Warmcore body.
+      Replace model_path and joint_map when Warmcore MJCF is available.
+    joint_map:
+      # Menagerie H1 joint name -> logical NULLXES joint id
+      left_hip_yaw: left_hip_yaw
+      left_hip_roll: left_hip_roll
+      left_hip_pitch: left_hip_pitch
+      left_knee: left_knee
+      left_ankle: left_ankle
+      right_hip_yaw: right_hip_yaw
+      right_hip_roll: right_hip_roll
+      right_hip_pitch: right_hip_pitch
+      right_knee: right_knee
+      right_ankle: right_ankle
+      torso: torso
+      left_shoulder_pitch: left_shoulder_pitch
+      left_shoulder_roll: left_shoulder_roll
+      left_shoulder_yaw: left_shoulder_yaw
+      left_elbow: left_elbow
+      right_shoulder_pitch: right_shoulder_pitch
+      right_shoulder_roll: right_shoulder_roll
+      right_shoulder_yaw: right_shoulder_yaw
+      right_elbow: right_elbow
+
+joints:
+  - id: left_hip_yaw
+    dof_type: revolute
+    torque_limit_nm: "[PENDING_WARMCORE]"
+  - id: left_hip_roll
+    dof_type: revolute
+    torque_limit_nm: "[PENDING_WARMCORE]"
+  - id: left_hip_pitch
+    dof_type: revolute
+    torque_limit_nm: "[PENDING_WARMCORE]"
+  - id: left_knee
+    dof_type: revolute
+    torque_limit_nm: "[PENDING_WARMCORE]"
+  - id: left_ankle
+    dof_type: revolute
+    torque_limit_nm: "[PENDING_WARMCORE]"
+  - id: right_hip_yaw
+    dof_type: revolute
+    torque_limit_nm: "[PENDING_WARMCORE]"
+  - id: right_hip_roll
+    dof_type: revolute
+    torque_limit_nm: "[PENDING_WARMCORE]"
+  - id: right_hip_pitch
+    dof_type: revolute
+    torque_limit_nm: "[PENDING_WARMCORE]"
+  - id: right_knee
+    dof_type: revolute
+    torque_limit_nm: "[PENDING_WARMCORE]"
+  - id: right_ankle
+    dof_type: revolute
+    torque_limit_nm: "[PENDING_WARMCORE]"
+  - id: torso
+    dof_type: revolute
+    torque_limit_nm: "[PENDING_WARMCORE]"
+  - id: left_shoulder_pitch
+    dof_type: revolute
+    torque_limit_nm: "[PENDING_WARMCORE]"
+  - id: left_shoulder_roll
+    dof_type: revolute
+    torque_limit_nm: "[PENDING_WARMCORE]"
+  - id: left_shoulder_yaw
+    dof_type: revolute
+    torque_limit_nm: "[PENDING_WARMCORE]"
+  - id: left_elbow
+    dof_type: revolute
+    torque_limit_nm: "[PENDING_WARMCORE]"
+  - id: right_shoulder_pitch
+    dof_type: revolute
+    torque_limit_nm: "[PENDING_WARMCORE]"
+  - id: right_shoulder_roll
+    dof_type: revolute
+    torque_limit_nm: "[PENDING_WARMCORE]"
+  - id: right_shoulder_yaw
+    dof_type: revolute
+    torque_limit_nm: "[PENDING_WARMCORE]"
+  - id: right_elbow
+    dof_type: revolute
+    torque_limit_nm: "[PENDING_WARMCORE]"
